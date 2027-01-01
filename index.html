@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Einkäufe">
+<title>Meine Einkäufe</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1>Meine Einkäufe</h1>
+  <div class="switch" role="group" aria-label="Zeitraum">
+    <button type="button" id="view-month" aria-pressed="true">Diesen Monat</button>
+    <button type="button" id="view-all" aria-pressed="false">Gesamt</button>
+  </div>
+  <p id="summary" class="muted" aria-live="polite"></p>
+  <button type="button" id="open-prices" class="spent">
+    <span><span class="muted small">Ausgegeben</span><strong id="total"></strong></span>
+    <span class="link">Preise ansehen</span>
+  </button>
+</header>
+
+<main>
+  <ul id="list"></ul>
+  <p id="empty" class="muted" hidden>Noch keine Produkte. Tippe unten auf „+ Neues Produkt“.</p>
+</main>
+
+<footer>
+  <button type="button" id="add" class="primary">+ Neues Produkt</button>
+  <button type="button" id="open-backup" class="text">Daten sichern oder wiederherstellen</button>
+</footer>
+
+<dialog id="product-dialog" aria-labelledby="product-title">
+  <form method="dialog" id="product-form" novalidate>
+    <h2 id="product-title"></h2>
+    <label class="photo-pick"><span id="photo-text"></span><input type="file" id="photo" accept="image/*"></label>
+    <label class="field">Name des Produkts<input type="text" id="name" maxlength="60" autocomplete="off"></label>
+    <label class="field">Preis pro Stück in €<input type="text" id="price" inputmode="decimal" autocomplete="off"></label>
+    <p id="product-error" class="error" role="alert"></p>
+    <button type="submit" class="primary">Speichern</button>
+    <button type="button" class="secondary" data-close>Abbrechen</button>
+    <button type="button" id="delete" class="text danger">Produkt löschen</button>
+  </form>
+</dialog>
+
+<dialog id="prices-dialog" aria-labelledby="prices-title">
+  <div class="sheet-head"><h2 id="prices-title">Preise</h2><button type="button" class="primary compact" data-close>Fertig</button></div>
+  <ul id="price-list"></ul>
+  <p class="sum-line"><span>Summe</span><span id="price-total"></span></p>
+</dialog>
+
+<dialog id="backup-dialog" aria-labelledby="backup-title">
+  <div class="sheet-head"><h2 id="backup-title">Sichern</h2><button type="button" class="primary compact" data-close>Fertig</button></div>
+  <p class="muted">Die Daten liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung.</p>
+  <button type="button" id="export" class="primary">Sicherung speichern</button>
+  <label class="photo-pick">Sicherung wiederherstellen<input type="file" id="import" accept=".json,application/json"></label>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-text">
+  <p id="confirm-text"></p>
+  <button type="button" id="confirm-yes" class="primary"></button>
+  <button type="button" class="secondary" data-close>Abbrechen</button>
+</dialog>
+
+<input type="file" id="row-photo" accept="image/*" hidden>
+<p id="toast" role="alert" popover="manual"></p>
+<noscript>Diese App braucht JavaScript.</noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
